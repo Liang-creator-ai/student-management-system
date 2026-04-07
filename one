@@ -1,0 +1,99 @@
+# 1. 定义全局变量（学生列表）
+students = []
+
+# 2. 显示菜单函数
+def show_menu():
+    print("=" * 30)
+    print("  学生管理系统")
+    print("1. 添加学生")
+    print("2. 删除学生")
+    print("3. 修改学生")
+    print("4. 查询学生")
+    print("5. 显示所有")
+    print("6. 退出系统")
+    print("=" * 30)
+
+# 3. 添加学生功能
+def add_student():
+    name = input("请输入学生姓名：")
+    age = input("请输入学生年龄：")
+    gender = input("请输入学生性别：")
+    student = {
+        "name": name,
+        "age": age,
+        "gender": gender
+    }
+    students.append(student)
+    print(f"学生 {name} 添加成功！")
+
+# 4. 显示所有学生功能
+def show_all():
+    if not students:
+        print("暂无学生信息！")
+        return
+    print("-" * 30)
+    for i, student in enumerate(students, 1):
+        print(f"{i}. 姓名：{student['name']}，年龄：{student['age']}，性别：{student['gender']}")
+    print("-" * 30)
+
+# 5. 查询学生功能
+def search_student():
+    name = input("请输入要查询的学生姓名：")
+    found = False
+    for student in students:
+        if student["name"] == name:
+            print(f"查询结果：姓名：{student['name']}，年龄：{student['age']}，性别：{student['gender']}")
+            found = True
+            break
+    if not found:
+        print(f"未找到姓名为 {name} 的学生！")
+
+# 6. 删除学生功能
+def delete_student():
+    name = input("请输入要删除的学生姓名：")
+    for student in students:
+        if student["name"] == name:
+            students.remove(student)
+            print(f"学生 {name} 删除成功！")
+            return
+    print(f"未找到姓名为 {name} 的学生，删除失败！")
+
+# 7. 修改学生功能
+def modify_student():
+    name = input("请输入要修改的学生姓名：")
+    for student in students:
+        if student["name"] == name:
+            new_age = input("请输入新的年龄：")
+            new_gender = input("请输入新的性别：")
+            student["age"] = new_age
+            student["gender"] = new_gender
+            print(f"学生 {name} 信息修改成功！")
+            return
+    print(f"未找到姓名为 {name} 的学生，修改失败！")
+
+# 8. 主函数（程序入口）
+def main():
+    while True:
+        show_menu()
+        choice = input("请输入你的选择(1-6): ")
+        
+        if choice == '1':
+            add_student()
+        elif choice == '2':
+            delete_student()
+        elif choice == '3':
+            modify_student()
+        elif choice == '4':
+            search_student()
+        elif choice == '5':
+            show_all()
+        elif choice == '6':
+            print("感谢使用，再见！")
+            break
+        else:
+            print("输入错误，请重新输入！")
+        print()  # 空行分隔
+
+# 9. 启动程序
+if __name__ == '__main__':
+    main()
